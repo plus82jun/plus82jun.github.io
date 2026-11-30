@@ -176,6 +176,14 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* dark mode: the theme's thead color is near-white here, which made the
+   light tag text unreadable, so use a dark translucent fill instead */
+html[data-theme="dark"] .intro__tags li {
+  background: rgba(120, 180, 215, 0.14);
+  border-color: rgba(120, 180, 215, 0.35);
+  color: var(--global-text-color);
+}
+
 /* narrow screens: photo above, history below */
 @media screen and (max-width: 600px) {
   .intro {
