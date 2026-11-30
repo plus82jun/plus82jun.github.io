@@ -193,7 +193,8 @@ h1, h2, h3, h4, h5, h6 {
    RESEARCH PAGE (Research Area / Research Technology)
    Research Area: figure on the left, text on the right, stacked vertically.
    Research Technology: one wide figure on top, text below, stacked vertically.
-   Figures are empty placeholders for now (16:9 and 21:9 boxes via padding).
+   Figure boxes are 16:9 (area) and 21:9 (technology) via padding; empty boxes
+   are placeholders, boxes with an image use .research__figure--image.
    ========================================================================== */
 
 .research {
@@ -237,6 +238,24 @@ h1, h2, h3, h4, h5, h6 {
     height: 100%;
     object-fit: cover;
   }
+}
+
+/* filled figure: solid frame on white instead of the dashed placeholder;
+   images are pre-padded to 16:9, so "contain" shows the whole figure */
+.research__figure--image {
+  border-style: solid;
+  background: #fff;
+
+  img {
+    object-fit: contain;
+  }
+}
+
+.research .research__credit {
+  margin-top: 0.6em;
+  font-size: 0.75em;
+  line-height: 1.4;
+  color: var(--global-text-color-light);
 }
 
 .research-area {
