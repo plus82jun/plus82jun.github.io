@@ -53,7 +53,16 @@
     <div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}<p><strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a></strong></p></div>
     {% endif %}
     
-    {% if post.citation and post.paperurl and post.slidesurl and post.bibtexurl %}
+    {% if post.collection == 'publications' and post.citation %}
+      {% comment %} Publications list: citation without the "Recommended citation:" label, plus an "Online" link to the paper (paperurl if set, otherwise the DOI). {% endcomment %}
+      {% assign pub_link = "" %}
+      {% if post.paperurl %}
+        {% assign pub_link = post.paperurl %}
+      {% elsif post.doi %}
+        {% capture pub_link %}https://doi.org/{{ post.doi }}{% endcapture %}
+      {% endif %}
+      <p>{{ post.citation }}{% if pub_link != "" %}<br /><a href="{{ pub_link }}">Online</a>{% endif %}</p>
+    {% elsif post.citation and post.paperurl and post.slidesurl and post.bibtexurl %}
       <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}">Download Paper</a> | <a href="{{ post.slidesurl }}">Download Slides</a> | <a href="{{ post.bibtexurl }}">Download Bibtex</a></p>
     {% elsif post.citation and post.paperurl and post.slidesurl %}
       <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}">Download Paper</a> | <a href="{{ post.slidesurl }}">Download Slides</a></p>
