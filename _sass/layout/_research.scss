@@ -541,3 +541,23 @@ html.award-modal-open {
     min-width: 0;
   }
 }
+
+/* ==========================================================================
+   PAGES WITHOUT THE AUTHOR PROFILE
+   Only Home shows the left profile block. On every other page the content
+   is centered instead of being pushed to the right of an empty sidebar.
+   (:only-child matches when no .sidebar is rendered before the content.)
+   ========================================================================== */
+
+@media screen and (min-width: 925px) {
+  #main > .archive:only-child,
+  #main > .page:only-child {
+    float: none;
+    width: auto;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

@@ -2,7 +2,7 @@
 layout: archive
 title: "Awards"
 permalink: /awards/
-author_profile: true
+author_profile: false
 ---
 
 <!-- Award entries live in _data/awards.yml. Add a new block there; this page needs no edits. -->
