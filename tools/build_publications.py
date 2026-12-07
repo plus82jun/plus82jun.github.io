@@ -34,9 +34,29 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def split_authors(raw):
-    """Return (list of 'First Last' strings, truncated flag)."""
-    names, truncated = [], False
+def name_id(last, first):
+    """Comparable form of a name: case, spaces and hyphens ignored."""
+    return re.sub(r"[\s\-.]", "", ("%s,%s" % (last, first)).lower())
+
+
+def parse_name_list(raw):
+    """'Last, First; Last, First' -> list of name ids (used for co_first / corresponding)."""
+    out = []
+    for part in norm(raw).split(";"):
+        if part.strip():
+            if "," not in part:
+                sys.exit("Names in co_first/corresponding must be 'Last, First': %r" % part)
+            last, first = [x.strip() for x in part.split(",", 1)]
+            out.append(name_id(last, first))
+    return out
+
+
+def split_authors(raw, marks=None):
+    """Return (list of 'First Last' strings, truncated flag, set of matched name ids).
+
+    marks maps a name id to a superscript marker string (e.g. "†", "*", "†*")."""
+    marks = marks or {}
+    names, truncated, matched = [], False, set()
     for part in norm(raw).split(";"):
         part = part.strip()
         if not part:
@@ -46,13 +66,18 @@ def split_authors(raw):
             continue
         if "," in part:
             last, first = [x.strip() for x in part.split(",", 1)]
+            nid = name_id(last, first)
+            sup = ""
+            if nid in marks:
+                matched.add(nid)
+                sup = "<sup>%s</sup>" % marks[nid]
             if (last.lower(), first.lower()) in OWN_NAMES:
-                names.append("<b>%s</b>" % OWN_DISPLAY)
+                names.append("<b>%s%s</b>" % (OWN_DISPLAY, sup))
             else:
-                names.append("%s %s" % (first, last))
+                names.append("%s %s%s" % (first, last, sup))
         else:
             names.append(part)
-    return names, truncated
+    return names, truncated, matched
 
 
 def make_key(first_author_raw, year, title):
@@ -144,10 +169,19 @@ def main():
 
     for key, r, title, year in entries:
         ov = overrides.get(key, {})
-        names, truncated = split_authors(r.get("Authors", ""))
-        if ov.get("authors"):
-            # Verified full author list ("Last, First; Last, First"); replaces the truncated export.
-            names, truncated = split_authors(ov["authors"])
+        # Author roles from the overrides file: co_first (equal contribution, marked †) and
+        # corresponding (marked *). Both are "Last, First; Last, First" lists.
+        marks = {}
+        for col, sym in (("co_first", "†"), ("corresponding", "*")):
+            for nid in parse_name_list(ov.get(col, "")):
+                marks[nid] = marks.get(nid, "") + sym
+        raw_authors = ov.get("authors") or r.get("Authors", "")
+        # A verified full author list ("Last, First; Last, First") replaces the truncated export.
+        names, truncated, matched = split_authors(raw_authors, marks)
+        missing = set(marks) - matched
+        if missing:
+            sys.exit("co_first/corresponding names not in the author list of %s: %s"
+                     % (key, ", ".join(sorted(missing))))
         if ov.get("et_al", "").lower() in TRUTHY:
             truncated = True
         authors = ", ".join(names) + (", et al." if truncated else "")

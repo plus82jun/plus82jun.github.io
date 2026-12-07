@@ -26,6 +26,8 @@ Each row starts with the paper key printed by the script (for example `park2026n
 | `sort_before` | only for a paper whose accepted date is unknown: a paper key; this paper is numbered immediately before it |
 | `doi` | DOI without the URL prefix (for example `10.1038/s41565-025-02092-y`); shown below the citation on the paper's own page. Not shown on the Publications list |
 | `authors` | optional verified full author list in Scholar format (`Last, First; Last, First`); replaces the exported list, so leave `et_al` empty when it is filled |
+| `co_first` | authors marked as equal contribution in the paper (`Last, First; Last, First`); shown with a superscript † |
+| `corresponding` | corresponding authors (`Last, First; Last, First`); shown with a superscript * . Names in both columns must appear in the displayed author list, otherwise the build stops |
 
 The key is built as `<first author last name><year><first title word>`, so it can change if the
 title or first author changes in a later export. The script warns about override rows that no longer match.
