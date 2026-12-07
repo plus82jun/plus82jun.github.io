@@ -40,12 +40,12 @@ def name_id(last, first):
 
 
 def parse_name_list(raw):
-    """'Last, First; Last, First' -> list of name ids (used for co_first / corresponding)."""
+    """'Last, First; Last, First' -> list of name ids (used for first_authors / corresponding)."""
     out = []
     for part in norm(raw).split(";"):
         if part.strip():
             if "," not in part:
-                sys.exit("Names in co_first/corresponding must be 'Last, First': %r" % part)
+                sys.exit("Names in first_authors/corresponding must be 'Last, First': %r" % part)
             last, first = [x.strip() for x in part.split(",", 1)]
             out.append(name_id(last, first))
     return out
@@ -169,10 +169,11 @@ def main():
 
     for key, r, title, year in entries:
         ov = overrides.get(key, {})
-        # Author roles from the overrides file: co_first (equal contribution, marked †) and
-        # corresponding (marked *). Both are "Last, First; Last, First" lists.
+        # Author roles from the overrides file: first_authors (first author, or co-first authors
+        # who contributed equally; marked †) and corresponding (marked *).
+        # Both are "Last, First; Last, First" lists.
         marks = {}
-        for col, sym in (("co_first", "†"), ("corresponding", "*")):
+        for col, sym in (("first_authors", "†"), ("corresponding", "*")):
             for nid in parse_name_list(ov.get(col, "")):
                 marks[nid] = marks.get(nid, "") + sym
         raw_authors = ov.get("authors") or r.get("Authors", "")
@@ -180,7 +181,7 @@ def main():
         names, truncated, matched = split_authors(raw_authors, marks)
         missing = set(marks) - matched
         if missing:
-            sys.exit("co_first/corresponding names not in the author list of %s: %s"
+            sys.exit("first_authors/corresponding names not in the author list of %s: %s"
                      % (key, ", ".join(sorted(missing))))
         if ov.get("et_al", "").lower() in TRUTHY:
             truncated = True
