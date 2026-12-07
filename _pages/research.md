@@ -15,7 +15,7 @@ author_profile: false
     <div class="research-area__text">
       <h3>1. Lithium-ion Battery Simulation</h3>
       <p>I build physics-based models of lithium-ion batteries that couple ion transport and reaction kinetics with heat generation and mechanics. The models span length scales from single particles to full cells and are used to interpret measured behavior and to identify what limits rate capability and lifetime.</p>
-      <p class="research__credit">Figure adapted from Kim et al., <i>EcoEnergy</i> (2026), <a href="https://doi.org/10.1002/ece2.70134">doi:10.1002/ece2.70134</a> (CC BY).</p>
+      <p class="research__credit">Figure adapted from Kim et al., <i>EcoEnergy</i> (2026), <a href="https://doi.org/10.1002/ece2.70134">doi:10.1002/ece2.70134</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
     </div>
   </div>
 
@@ -26,7 +26,7 @@ author_profile: false
     <div class="research-area__text">
       <h3>2. Electrode Design</h3>
       <p>I study how electrode architecture affects cell performance, including binder selection, dual-layer structures, and graphite–SiOx composite electrodes. Microstructure-resolved simulations are used to compare design options, with an emphasis on fast-charging behavior.</p>
-      <p class="research__credit">Figure adapted from Lim et al., <i>Small</i> (2026), <a href="https://doi.org/10.1002/smll.202507883">doi:10.1002/smll.202507883</a> (CC BY-NC).</p>
+      <p class="research__credit">Figure adapted from Lim et al., <i>Small</i> (2026), <a href="https://doi.org/10.1002/smll.202507883">doi:10.1002/smll.202507883</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>).</p>
     </div>
   </div>
 
@@ -37,7 +37,7 @@ author_profile: false
     <div class="research-area__text">
       <h3>3. Si-based All-Solid-State Battery</h3>
       <p>I investigate Si-based electrodes for all-solid-state batteries, where large volume change and solid–solid contact govern performance and degradation. This work examines how interfacial design, such as a primer layer, and electrode structure affect ion transport and mechanical stability.</p>
-      <p class="research__credit">Figure adapted from Kim et al., <i>Carbon Energy</i> (2025), <a href="https://doi.org/10.1002/cey2.70046">doi:10.1002/cey2.70046</a> (CC BY).</p>
+      <p class="research__credit">Figure adapted from Kim et al., <i>Carbon Energy</i> (2025), <a href="https://doi.org/10.1002/cey2.70046">doi:10.1002/cey2.70046</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
     </div>
   </div>
 
